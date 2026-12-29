@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Gift ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ color:white;
+ background:radial-gradient(circle at top,#67234f,#100d25 75%);
+ overflow:hidden;
+}
+
+h1{
+ color:#ffb6d9;
+ font-size:36px;
+}
+
+p{color:#fbd6e8}
+
+.scene{
+ width:230px;
+ height:210px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ perspective:800px;
+ margin:25px;
+}
+
+.gift{
+ position:relative;
+ width:150px;
+ height:130px;
+}
+
+.base{
+ position:absolute;
+ bottom:0;
+ width:150px;
+ height:100px;
+ background:linear-gradient(135deg,#ff397b,#b90048);
+ border-radius:5px 5px 12px 12px;
+ box-shadow:0 15px 35px #0008;
+}
+
+.base:before{
+ content:"";
+ position:absolute;
+ left:62px;
+ width:26px;
+ height:100%;
+ background:#ffd76a;
+}
+
+.lid{
+ position:absolute;
+ top:20px;
+ left:-10px;
+ width:170px;
+ height:35px;
+ background:linear-gradient(135deg,#ff75a3,#e51b60);
+ border-radius:6px;
+ z-index:3;
+ transform-origin:left bottom;
+ transition:transform 1s;
+}
+
+.lid:after{
+ content:"";
+ position:absolute;
+ left:72px;
+ width:26px;
+ height:35px;
+ background:#ffd76a;
+}
+
+.bow{
+ position:absolute;
+ z-index:4;
+ top:0;
+ left:65px;
+ font-size:42px;
+ transition:1s;
+}
+
+.gift.open .lid{
+ transform:rotate(-115deg) translateY(-20px);
+}
+
+.gift.open .bow{
+ transform:translateY(-75px) rotate(25deg);
+}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:15px 30px;
+ background:#ff4e91;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#message{
+ display:none;
+ max-width:310px;
+ line-height:1.8;
+ background:#ffffff15;
+ padding:20px;
+ border:1px solid #ffffff35;
+ border-radius:18px;
+ margin:15px;
+}
+
+#message.show{
+ display:block;
+ animation:pop 1s;
+}
+
+@keyframes pop{
+ from{opacity:0;transform:scale(.5)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:float 5s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes float{
+ to{
+ transform:translateY(-110vh) rotate(360deg);
+ opacity:0;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Love Gift ❤️</h1>
+<p>A little gift, a lot of love.</p>
+
+<div class="scene">
+ <div class="gift" id="gift">
+  <div class="bow">🎀</div>
+  <div class="lid"></div>
+  <div class="base"></div>
+ </div>
+</div>
+
+<button id="openBtn" onclick="openGift()">
+ Open Your Gift ❤️
+</button>
+
+<div id="message">
+ <h2>For You ❤️</h2>
+ <p>
+ You are very special to me.<br>
+ May every day of your life be beautiful.<br>
+ Keep smiling always. ✨
+ </p>
+ <h2>Love You! 💖</h2>
+</div>
+
+<script>
+function openGift(){
+
+ document.getElementById('gift')
+ .classList.add('open');
+
+ document.getElementById('message')
+ .classList.add('show');
+
+ document.getElementById('openBtn')
+ .style.display='none';
+
+ for(let i=0;i<25;i++){
+
+  const h=document.createElement('div');
+
+  h.className='heart';
+  h.textContent='❤️';
+
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=Math.random()*2+'s';
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),6000);
+ }
+}
+</script>
+
+</body>
+</html>
